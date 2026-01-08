@@ -1,3 +1,12 @@
 {
-  "version": 2
+  /**
+   * Vercel configuration for deploying the front‑end.  We specify
+   * clean URLs and a simple rewrite so that client‑side routing can
+   * work correctly.  Note that the API routes live in a separate
+   * serverless function deployment.
+   */
+  "cleanUrls": true,
+  "rewrites": [
+    { "source": "/(.*)", "destination": "/index.html" }
+  ]
 }
