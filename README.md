@@ -1,26 +1,50 @@
-# PinForge V2 (API-only)
+# PinForge V2 Front‑end
 
-This repo deploys a simple API on Vercel for the SteerCode PinForge mobile app.
+This repository contains the React front‑end for the PinForge V2
+project.  The goal of the application is to provide a simple UI for
+creating carousels from short prompts.  Users pick a brand (for
+example, **ShortFormFactory** or **Plugged Finds**), select a
+carousel format (5 or 9 slides) and supply a topic.  The
+application then sends a request to the API and displays the
+generated slides.
 
-## Required Environment Variables (Vercel)
-- OPENAI_API_KEY = your OpenAI API key
-- APP_KEY = shared secret used by the mobile app as "API Access Key"
-- NODE_ENV = production
-- OPENAI_MODEL = gpt-4.1-mini (optional; defaults to gpt-4.1-mini)
+## Development
 
-## Endpoints
-- GET /api/health
-- POST /api/test
-- POST /api/generate  (returns a .zip file)
+To run the application locally you will need [Node.js](https://nodejs.org/)
+installed.  Then install the dependencies and start the development
+server:
 
-### Auth
-Send header: `x-app-key: <APP_KEY>`
-
-### Generate body
-```json
-{
-  "brand": "ShortFormFactory" | "PluggedFinds",
-  "format": 5 | 9,
-  "topic": "string"
-}
+```sh
+npm install
+npm run dev
 ```
+
+The app will be served at `http://localhost:5173` by default.  Any
+changes you make to the components will trigger a hot reload.
+
+## Environment variables
+
+The front‑end reads the `VITE_API_URL` environment variable to know
+where to send requests.  During local development you can create a
+`.env` file in the project root with the following contents:
+
+```
+VITE_API_URL=http://localhost:3000
+```
+
+When deployed to Vercel the build will automatically pick up your
+API URL from the environment variable defined in Vercel.
+
+## Building for production
+
+To build the application for production run:
+
+```sh
+npm run build
+```
+
+The compiled output will be written to the `dist/` directory.  This
+folder can be served from any static host (for example, Vercel or
+Netlify).  The provided `vercel.json` config ensures that all
+client‑side routes are rewritten to `index.html` so that the React
+router can handle them.

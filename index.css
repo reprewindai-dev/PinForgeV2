@@ -1,0 +1,8 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Custom styles for the PinForge V2 front‑end. */
+body {
+  @apply bg-gray-50 text-gray-900;
+}
